@@ -186,6 +186,56 @@
                                     <span class="w-2 h-2 bg-red-500 rounded-full mr-2 animate-pulse"></span>
                                     HIGH SEVERITY
                                 </div>
+                                <h3 class="font-display font-bold text-2xl text-white mb-2">Stolen Session Replay Enables Unauthorized Financial Transactions</h3>
+                                <p class="text-slate-400">Web Application — Improper Authentication (CWE-287)</p>
+                            </div>
+                            <div class="hidden sm:block">
+                                <div class="text-3xl">🔓</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="grid sm:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">Target</h4>
+                                <p class="text-white">Major consumer identity verification platform</p>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">Weakness</h4>
+                                <p class="text-white">CWE-287: Improper Authentication — Session credentials replayable from any IP</p>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">Method</h4>
+                                <p class="text-white">Browser-assisted proxy capture (mitmproxy) + credential replay from remote infrastructure</p>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">Status</h4>
+                                <p class="text-white">Reported via HackerOne Bug Bounty Program</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 leading-relaxed mb-6">
+                            The subscription creation endpoint on a major identity platform accepted state-changing financial operations using session credentials that were captured once from browser traffic and replayed from a completely different IP address. A single HTTP request with an empty body triggered a real financial transaction (confirmed via customer support refund). The vulnerability arose because the client-generated correlation header — containing only browser-produced UUIDs — was the sole mechanism for session binding, with no server-side validation that the correlation values matched the authenticated session. An attacker who captures a user's traffic on public WiFi, via a malicious extension, or through physical device access can create paid subscriptions charged to the victim's stored payment method.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs text-slate-400">Session Replay</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs text-slate-400">CWE-287</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs text-slate-400">CSRF Bypass</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs text-slate-400">API Security</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Finding S-01 -->
+            <div class="max-w-4xl mx-auto mb-8">
+                <div class="bg-[#0b0e11] rounded-2xl border border-slate-800 overflow-hidden hover-lift">
+                    <div class="bg-gradient-to-r from-[#1a1f24] to-[#111418] p-8 border-b border-slate-800">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="inline-flex items-center px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-sm font-medium mb-4 border border-red-500/20">
+                                    <span class="w-2 h-2 bg-red-500 rounded-full mr-2 animate-pulse"></span>
+                                    HIGH SEVERITY
+                                </div>
                                 <h3 class="font-display font-bold text-2xl text-white mb-2">Hardcoded Cryptographic Signing Keys</h3>
                                 <p class="text-slate-400">FROST Threshold Signature Scheme — Operator Private Keys</p>
                             </div>
