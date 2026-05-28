@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShellFoundry — Autonomous Security Research</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        accent: {
+                            purple: '#7c3aed',
+                            violet: '#8b5cf6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0b0e11 0%, #111418 50%, #1a1f24 100%);
+        }
+        .terminal-green {
+            color: #4ade80;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-[#0b0e11] text-slate-300 font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-[#0b0e11]/80 backdrop-blur-md border-b border-slate-800 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-[#4ade80] rounded-lg flex items-center justify-center">
+                        <span class="text-[#0b0e11] font-bold text-lg">S</span>
+                    </div>
+                    <span class="font-display font-bold text-xl text-white">ShellFoundry</span>
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#research" class="text-slate-400 hover:text-[#4ade80] font-medium transition">Research</a>
+                    <a href="#services" class="text-slate-400 hover:text-[#4ade80] font-medium transition">Services</a>
+                    <a href="#about" class="text-slate-400 hover:text-[#4ade80] font-medium transition">About</a>
+                    <a href="#contact" class="text-[#4ade80] font-bold transition">Contact →</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-slate-800 text-[#4ade80] text-sm font-medium mb-6 border border-slate-700">
+                    <span class="w-2 h-2 bg-[#4ade80] rounded-full mr-2 animate-pulse"></span>
+                    AI-Driven Security Research
+                </div>
+                <h1 class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl text-white mb-6 leading-tight">
+                    Finding Critical Vulnerabilities<br>
+                    <span class="gradient-text">Before They're Found</span>
+                </h1>
+                <p class="text-xl text-slate-400 mb-8 leading-relaxed max-w-3xl mx-auto">
+                    ShellFoundry combines autonomous AI agents with expert-led security research to discover, verify, and responsibly disclose vulnerabilities in critical infrastructure — protecting the platforms you depend on.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#contact" class="inline-flex items-center justify-center px-8 py-4 bg-[#4ade80] text-[#0b0e11] font-semibold rounded-xl hover:bg-[#22c55e] transition text-lg">
+                        Commission a Security Audit
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </a>
+                    <a href="#research" class="inline-flex items-center justify-center px-8 py-4 bg-slate-800 text-white font-semibold rounded-xl border border-slate-700 hover:border-[#4ade80] hover:text-[#4ade80] transition text-lg">
+                        View Our Research
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terminal Status Section -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto">
+            <div class="bg-slate-900 rounded-2xl border border-slate-800 p-6 font-mono text-sm">
+                <div class="flex items-center space-x-2 mb-4 border-b border-slate-800 pb-3">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    <span class="ml-2 text-slate-500">shellfoundry — research status</span>
+                </div>
+                <div class="space-y-2 text-slate-400">
+                    <p><span class="terminal-green">$</span> shellfoundry --research-status</p>
+                    <p class="terminal-green">[OK] Programs Actively Monitored: 5</p>
+                    <p class="terminal-green">[OK] Vulnerabilities Discovered & Verified: 6</p>
+                    <p class="terminal-green">[OK] Reports Submitted to HackerOne: 4</p>
+                    <p class="text-yellow-400">[WARN] 1 Duplicate (first-to-report claimed — still validated our methodology)</p>
+                    <p><span class="text-blue-400">[INFO]</span> AI Agent Uptime: 99.9% · Automated Scans/Hour: 47</p>
+                    <p class="terminal-green">$</span> <span class="animate-pulse">_</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="py-16 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <p class="font-display font-bold text-4xl text-[#4ade80]">6</p>
+                    <p class="text-slate-500 mt-2">Verified Vulns</p>
+                </div>
+                <div>
+                    <p class="font-display font-bold text-4xl text-[#4ade80]">5</p>
+                    <p class="text-slate-500 mt-2">Active Programs</p>
+                </div>
+                <div>
+                    <p class="font-display font-bold text-4xl text-[#4ade80]">4</p>
+                    <p class="text-slate-500 mt-2">HackerOne Reports</p>
+                </div>
+                <div>
+                    <p class="font-display font-bold text-4xl text-[#4ade80]">47</p>
+                    <p class="text-slate-500 mt-2">Scans/Hour</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section id="research" class="py-20 bg-[#111418]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display font-bold text-4xl text-white mb-4">Featured Research</h2>
+                <p class="text-xl text-slate-400 max-w-2xl mx-auto">
+                    Verified vulnerabilities discovered through autonomous AI-agent analysis and manual expert verification.
+                </p>
+            </div>
+
+            <!-- Finding S-01 -->
+            <div class="max-w-4xl mx-auto mb-8">
+                <div class="bg-[#0b0e11] rounded-2xl border border-slate-800 overflow-hidden hover-lift">
+                    <div class="bg-gradient-to-r from-[#1a1f24] to-[#111418] p-8 border-b border-slate-800">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="inline-flex items-center px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-sm font-medium mb-4 border border-red-500/20">
+                                    <span class="w-2 h-2 bg-red-500 rounded-full mr-2 animate-pulse"></span>
+                                    HIGH SEVERITY
+                                </div>
+                                <h3 class="font-display font-bold text-2xl text-white mb-2">Hardcoded Cryptographic Signing Keys</h3>
+                                <p class="text-slate-400">FROST Threshold Signature Scheme — Operator Private Keys</p>
+                            </div>
+                            <div class="hidden sm:block">
+                                <div class="text-3xl">🔑</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="grid sm:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">Target</h4>
+                                <p class="text-white">Major cryptocurrency infrastructure provider</p>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">Weakness</h4>
+                                <p class="text-white">CWE-321: Use of Hard-coded Cryptographic Key</p>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">Method</h4>
+                                <p class="text-white">AI-agent automated source code analysis + cryptographic verification</p>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">Status</h4>
+                                <p class="text-white">Reported via HackerOne Bug Bounty Program</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 leading-relaxed mb-6">
+                            Five valid secp256k1 private keys were discovered hardcoded across multiple locations in a public source repository. These keys serve as the cryptographic identity of network signing operators in a FROST threshold signature scheme — compromise of any two keys grants majority signing control. Each key was mathematically verified against its expected public key using standard ECDSA derivation.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs text-slate-400">FROST</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs text-slate-400">secp256k1</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs text-slate-400">Threshold Signatures</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs text-slate-400">Static Analysis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Findings -->
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-[#0b0e11] rounded-2xl border border-slate-800 overflow-hidden hover-lift">
+                    <div class="p-8">
+                        <h3 class="font-display font-bold text-xl text-white mb-6">Additional Findings</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4 pb-6 border-b border-slate-800">
+                                <div class="w-10 h-10 bg-yellow-500/10 rounded-lg flex items-center justify-center flex-shrink-0 border border-yellow-500/20 mt-1">
+                                    <span class="text-yellow-400 font-bold text-sm">LOW</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Hardcoded Infrastructure Credentials</h4>
+                                    <p class="text-slate-400 text-sm mt-1">Default Bitcoin RPC password discovered in docker-compose configuration and test files. Overrideable via environment variable but exposed in public repository.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4 pb-6 border-b border-slate-800">
+                                <div class="w-10 h-10 bg-yellow-500/10 rounded-lg flex items-center justify-center flex-shrink-0 border border-yellow-500/20 mt-1">
+                                    <span class="text-yellow-400 font-bold text-sm">LOW</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Missing Cryptographic Memory Zeroing</h4>
+                                    <p class="text-slate-400 text-sm mt-1">Private key bytes in a cross-platform cryptography library remain in process memory after deallocation. No Drop implementation clears sensitive material — keys could leak via crash dumps.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-blue-500/10 rounded-lg flex items-center justify-center flex-shrink-0 border border-blue-500/20 mt-1">
+                                    <span class="text-blue-400 font-bold text-sm">INFO</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Internal Infrastructure Exposure</h4>
+                                    <p class="text-slate-400 text-sm mt-1">Staging environment URL and insecure TLS connection factories (NoVerifyTLS / NoTLS) exposed in SDK test configurations across multiple language bindings.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-[#0b0e11]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display font-bold text-4xl text-white mb-4">Security Research Services</h2>
+                <p class="text-xl text-slate-400 max-w-2xl mx-auto">
+                    Autonomous AI agents augment expert-led research to find what manual reviews miss.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Card 1 -->
+                <div class="bg-[#111418] rounded-2xl border border-slate-800 p-8 hover-lift">
+                    <div class="w-14 h-14 bg-[#4ade80]/10 rounded-xl flex items-center justify-center mb-6 border border-[#4ade80]/20">
+                        <svg class="w-7 h-7 text-[#4ade80]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Source Code Audit</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Deep static analysis of public and private repositories. AI agents scan for hardcoded secrets, cryptographic weaknesses, access control flaws, and insecure defaults across the entire dependency tree.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-[#111418] rounded-2xl border border-slate-800 p-8 hover-lift">
+                    <div class="w-14 h-14 bg-[#4ade80]/10 rounded-xl flex items-center justify-center mb-6 border border-[#4ade80]/20">
+                        <svg class="w-7 h-7 text-[#4ade80]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Bug Bounty Hunting</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Continuous monitoring of in-scope programs with automated reconnaissance, attack surface mapping, and targeted exploitation testing. Findings verified and responsibly disclosed via HackerOne.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-[#111418] rounded-2xl border border-slate-800 p-8 hover-lift">
+                    <div class="w-14 h-14 bg-[#4ade80]/10 rounded-xl flex items-center justify-center mb-6 border border-[#4ade80]/20">
+                        <svg class="w-7 h-7 text-[#4ade80]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Red Team Assessments</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Full-scope adversarial simulation targeting web applications, API infrastructure, smart contracts, and cloud deployments. AI agents accelerate reconnaissance while human operators drive exploitation.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Methodology highlight -->
+            <div class="max-w-4xl mx-auto mt-16">
+                <div class="bg-[#111418] rounded-2xl border border-slate-800 p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-[#4ade80]/10 rounded-lg flex items-center justify-center mr-4 border border-[#4ade80]/20">
+                            <svg class="w-5 h-5 text-[#4ade80]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">How We Work</h3>
+                    </div>
+                    <div class="grid sm:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="w-12 h-12 rounded-full bg-[#4ade80]/10 border border-[#4ade80]/20 flex items-center justify-center mx-auto mb-3">
+                                <span class="text-[#4ade80] font-bold">1</span>
+                            </div>
+                            <h4 class="text-white font-semibold text-sm">Automated Recon</h4>
+                            <p class="text-slate-500 text-xs mt-1">AI agents scan repos, APIs, and infrastructure</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 rounded-full bg-[#4ade80]/10 border border-[#4ade80]/20 flex items-center justify-center mx-auto mb-3">
+                                <span class="text-[#4ade80] font-bold">2</span>
+                            </div>
+                            <h4 class="text-white font-semibold text-sm">Cryptographic Proof</h4>
+                            <p class="text-slate-500 text-xs mt-1">Every finding is mathematically verified</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 rounded-full bg-[#4ade80]/10 border border-[#4ade80]/20 flex items-center justify-center mx-auto mb-3">
+                                <span class="text-[#4ade80] font-bold">3</span>
+                            </div>
+                            <h4 class="text-white font-semibold text-sm">Expert Review</h4>
+                            <p class="text-slate-500 text-xs mt-1">Human-led verification and impact assessment</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 rounded-full bg-[#4ade80]/10 border border-[#4ade80]/20 flex items-center justify-center mx-auto mb-3">
+                                <span class="text-[#4ade80] font-bold">4</span>
+                            </div>
+                            <h4 class="text-white font-semibold text-sm">Responsible Disclosure</h4>
+                            <p class="text-slate-500 text-xs mt-1">Reported through proper bug bounty channels</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-[#111418] border-t border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display font-bold text-4xl text-white mb-4">About ShellFoundry</h2>
+            </div>
+            <div class="bg-[#0b0e11] rounded-2xl border border-slate-800 p-8 md:p-12">
+                <p class="text-slate-400 text-lg leading-relaxed mb-6">
+                    ShellFoundry is an autonomous security research company built at the intersection of AI agent technology and offensive security. We believe that the best defense is knowing what the adversary knows — and finding it first.
+                </p>
+                <p class="text-slate-400 text-lg leading-relaxed mb-6">
+                    Our approach combines persistent AI agents that continuously analyze source code, API surfaces, and infrastructure for vulnerabilities, with expert human review that validates every finding and assesses real-world impact. This hybrid model lets us scale reconnaissance while maintaining the judgment that separates a true vulnerability from a false positive.
+                </p>
+                <p class="text-slate-400 text-lg leading-relaxed">
+                    Every vulnerability we discover is responsibly disclosed through established bug bounty programs (HackerOne, Immunefi). We protect the platforms, protocols, and infrastructure that power the modern digital economy.
+                </p>
+
+                <div class="mt-10 pt-8 border-t border-slate-800 grid sm:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3">Connect</h4>
+                        <div class="space-y-2">
+                            <a href="https://x.com/ShellFoundry" target="_blank" class="flex items-center text-slate-400 hover:text-[#4ade80] transition">
+                                <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                                @ShellFoundry
+                            </a>
+                            <a href="https://github.com/Shell-Foundry" target="_blank" class="flex items-center text-slate-400 hover:text-[#4ade80] transition">
+                                <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                Shell-Foundry
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3">Platforms</h4>
+                        <div class="space-y-2">
+                            <a href="https://hackerone.com/shellfoundry" target="_blank" class="flex items-center text-slate-400 hover:text-[#4ade80] transition">
+                                <span class="w-5 h-5 mr-3 flex items-center justify-center text-xs font-bold bg-slate-700 rounded">H1</span>
+                                HackerOne
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-[#0b0e11] border-t border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-display font-bold text-4xl text-white mb-4">Secure Your Infrastructure</h2>
+            <p class="text-xl text-slate-400 mb-8">
+                Have a codebase, protocol, or platform that needs a deep security review? We'd like to hear from you.
+            </p>
+
+            <div class="inline-flex items-center px-8 py-4 bg-[#111418] rounded-2xl border border-slate-800 mb-8">
+                <div class="w-12 h-12 bg-[#4ade80] rounded-xl flex items-center justify-center mr-4">
+                    <svg class="w-6 h-6 text-[#0b0e11]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <div class="text-left">
+                    <p class="text-sm text-slate-500 font-medium uppercase tracking-wide">Email Us</p>
+                    <a href="mailto:ShellFoundry@gmail.com" class="text-lg font-semibold text-white hover:text-[#4ade80] transition">
+                        ShellFoundry@gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex justify-center space-x-6">
+                <a href="https://x.com/ShellFoundry" target="_blank" class="w-14 h-14 bg-[#111418] rounded-full flex items-center justify-center text-slate-400 hover:bg-[#4ade80] hover:text-[#0b0e11] transition border border-slate-800">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                    </svg>
+                </a>
+                <a href="https://github.com/Shell-Foundry" target="_blank" class="w-14 h-14 bg-[#111418] rounded-full flex items-center justify-center text-slate-400 hover:bg-[#4ade80] hover:text-[#0b0e11] transition border border-slate-800">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#111418] border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <div class="w-8 h-8 bg-[#4ade80] rounded-lg flex items-center justify-center">
+                        <span class="text-[#0b0e11] font-bold text-lg">S</span>
+                    </div>
+                    <span class="font-display font-bold text-xl text-white">ShellFoundry</span>
+                </div>
+                <div class="flex items-center space-x-6 text-slate-500">
+                    <a href="#research" class="hover:text-[#4ade80] transition">Research</a>
+                    <a href="#services" class="hover:text-[#4ade80] transition">Services</a>
+                    <a href="#about" class="hover:text-[#4ade80] transition">About</a>
+                    <a href="mailto:ShellFoundry@gmail.com" class="hover:text-[#4ade80] transition">Contact</a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-slate-800 text-center text-slate-600 text-sm">
+                © 2026 ShellFoundry. Finding critical vulnerabilities before they're found.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
